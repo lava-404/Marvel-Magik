@@ -33,7 +33,7 @@ const Questions = () => {
         throw new Error("The question service returned an unexpected response.");
       }
 
-      const clean = json.reply.replace(/```json|\```/g, '').trim();
+      const clean = json.reply.replace(/```json/g, '').replace(/```/g, '').trim();
       const parsed = JSON.parse(clean);
       if (!parsed.question || !Array.isArray(parsed.options) || parsed.options.length !== 4) {
         throw new Error("The question service returned an invalid question.");
@@ -45,18 +45,6 @@ const Questions = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const calcPoints = (traits) => {
-    setScore((current) => {
-      const updated = { ...current };
-      for (const trait in traits) {
-        if (Object.prototype.hasOwnProperty.call(updated, trait)) {
-          updated[trait] += traits[trait];
-        }
-      }
-      return updated;
-    });
   };
 
   useEffect(() => {
